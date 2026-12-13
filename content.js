@@ -1,18 +1,15 @@
-// All the wording for the anniversary page lives here.
-// Each string in paragraphs becomes a separate paragraph. Use plain text.
 const COPY = {
   letter: {
     salutation: "Eni, my love,",
     paragraphs: [
-      "Do you know how many times a day I think, “I can’t wait to tell Eni”?",
-      "Sometimes it’s something funny. Sometimes it’s so small I’d forget it by tomorrow. I just want to tell you because I can already picture the face you’ll make.",
-      "A whole year with you, and my favorite part is still getting to share the most ordinary bits of my day with my favorite person.",
-      "I love you, Eni. Let’s spend another year telling each other every little thing.",
+      "Cdo dite mendoj qe fundjava po afron, pasi vetem athere une mund te te shoh ty.",
+      "Eshte nje nga gjerat e vetme per te cilat une look forward to.",
+      "You made my whole year and more by just being you.",
+      "I love you, Eni. Shpresoj te kemi sa me shum koh bashk ne vitet ne vazhdim.",
     ],
     signature: "Always yours ♡",
   },
 
-  // The second line and the italic text stay together on phones.
   heading: {
     firstLine: "One Year",
     secondLine: "of",
@@ -27,6 +24,6 @@ const COPY = {
     stop: "Stop music",
   },
 
-  title: "For Eni · One Year of Us ♡",
-  description: "A little letter for Eni.",
+  title: "Per Enin · Nje nga shume vitee ♡",
+  description: "Nje mesazh per ty",
 };

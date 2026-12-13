@@ -164,7 +164,7 @@ for(let i=0;i<108;i++){
   sky.append(star);
 }
 
-// A short, original music-box waltz. Sound only starts on request.
+// A short, original music-box waltz.
 const music=document.querySelector('.music');
 function setMusicLabel(playing) {
   const label = playing ? COPY.buttons.stop : COPY.buttons.play;
@@ -174,7 +174,7 @@ function setMusicLabel(playing) {
 }
 setMusicLabel(false);
 const AudioEngine=window.AudioContext || window.webkitAudioContext;
-if(AudioEngine){music.hidden=false; music.style.display=''}
+let musicEnabled = true;
 let audio, master, timer, next, step=0;
 const chords=[[50,57,61],[47,54,57],[43,50,59],[45,52,61],[42,49,57],[43,50,59],[45,52,55],[50,57,61]];
 const melody=[[66,0,69,0,73,74],[73,0,69,0,66,0],[67,0,71,0,74,0],[76,0,73,69,0,0],[66,0,69,0,73,0],[71,0,67,0,62,0],[64,0,69,0,67,64],[62,0,0,0,0,0]];
@@ -194,23 +194,63 @@ function schedule(){
     step=(step+1)%48;next+=.38;
   }
 }
-music.onclick=async()=>{
-  if(!audio){audio=new AudioEngine();master=audio.createGain();master.connect(audio.destination)}
-  const play=music.getAttribute('aria-pressed')==='false';
-  if(play){
-    music.disabled=true;
-    try { await audio.resume() } finally { music.disabled=false }
-    next=audio.currentTime+.04;step=0;
-    master.gain.setTargetAtTime(.85,audio.currentTime,.05);
-    schedule();timer=setInterval(schedule,160);
-  }else{
-    clearInterval(timer);master.gain.setTargetAtTime(0,audio.currentTime,.06);
+// Only schedule notes once the browser has actually allowed playback.
+function syncMusic() {
+  const playing = musicEnabled && !document.hidden && audio?.state === 'running';
+  if (playing && timer === undefined) {
+    next = audio.currentTime + .04;
+    step = 0;
+    master.gain.setTargetAtTime(.85, audio.currentTime, .05);
+    schedule();
+    timer = setInterval(schedule, 160);
+  } else if (!playing && timer !== undefined) {
+    clearInterval(timer);
+    timer = undefined;
+    master.gain.setTargetAtTime(0, audio.currentTime, .06);
   }
-  setMusicLabel(play);
-};
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden && music.getAttribute('aria-pressed')==='true')music.click();
-});
+  setMusicLabel(playing);
+}
+
+function tryMusic() {
+  if (!musicEnabled || document.hidden || timer !== undefined) return;
+  if (!audio) {
+    try {
+      audio = new AudioEngine();
+    } catch {
+      // Some browsers require a gesture even to create an audio context.
+      return;
+    }
+    master = audio.createGain();
+    master.connect(audio.destination);
+    audio.onstatechange = syncMusic;
+  }
+  if (audio.state === 'running') {
+    syncMusic();
+  } else {
+    // Autoplay may be rejected or left pending until the first interaction.
+    audio.resume().then(syncMusic, syncMusic);
+  }
+}
+
+if (AudioEngine) {
+  music.hidden = false;
+  music.style.display = '';
+  music.onclick = () => {
+    musicEnabled = timer === undefined;
+    if (musicEnabled) tryMusic();
+    else syncMusic();
+  };
+  function onInteraction(event) {
+    if (!music.contains(event.target)) tryMusic();
+  }
+  document.addEventListener('click', onInteraction);
+  document.addEventListener('keydown', onInteraction);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) syncMusic();
+    else tryMusic();
+  });
+  tryMusic();
+}
 </script>
 </body>
 </html>

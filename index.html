@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c42">
 <meta name="robots" content="noindex,nofollow">
-<title>For Eni · One Year of Us ♡</title>
-<meta name="description" content="A little letter for Eni.">
+<title></title>
+<meta name="description" content="">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffbcbb' d='M12 22S1 14 1 7a6 6 0 0111-3A6 6 0 0123 7Q23 14 12 22'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Display;src:url(assets/CormorantGaramond_400Regular.woff)}
@@ -89,7 +89,7 @@ article p{font:400 clamp(17px,2.25vh,20px)/1.55 Georgia,serif;margin:1em 0}
 <body>
 <main>
   <div class="sky" aria-hidden="true"></div>
-  <button class="music" aria-pressed="false" aria-label="Play music" title="Play music" hidden style="display:none">
+  <button class="music" aria-pressed="false" hidden style="display:none">
     <svg class="notes" viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M8.5 17.5V6L20 3.5V15M8.5 9.5L20 7"/>
       <ellipse cx="5.7" cy="18" rx="2.8" ry="2.25"/><ellipse cx="17.2" cy="15.5" rx="2.8" ry="2.25"/>
@@ -102,31 +102,47 @@ article p{font:400 clamp(17px,2.25vh,20px)/1.55 Georgia,serif;margin:1em 0}
       <path id="line" d="M0 16Q18 15 39 15.5Q29 17 0 16M49 9Q49 15 55 16Q49 17 49 23Q48 17 43 16Q48 15 49 9M60 15a1 1 0 1 1 0 2 1 1 0 1 1 0-2"/>
       <use href="#line" transform="translate(164 0) scale(-1 1)"/>
     </svg>
-    <h1>One Year <span class="second">of <em>Us</em></span></h1>
-    <p class="greeting">Happy first anniversary, my love.</p>
+    <h1><span id="first-line"></span> <span class="second"><span id="second-line"></span> <em></em></span></h1>
+    <p class="greeting"></p>
     <button class="open" aria-haspopup="dialog" aria-controls="letter">
       <svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true">
         <rect x="1.5" y="3" width="23" height="16.5" rx="3"/><path d="m2.4 4 10.6 8L23.6 4M2.5 18.5 10 11m13.5 7.5L16 11"/>
         <path d="M13 15s-4.5-2.8-4.5-5.2A2.5 2.5 0 0 1 13 8.4a2.5 2.5 0 0 1 4.5 1.4C17.5 12.2 13 15 13 15" fill="currentColor" stroke="none"/>
       </svg>
-      Open my letter
+      <span id="open-label"></span>
     </button>
   </div>
 </main>
 <dialog id="letter" aria-labelledby="salutation">
   <article>
-    <button class="close" aria-label="Close letter" autofocus>
+    <button class="close" autofocus>
       <svg viewBox="0 0 24 24" width="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <h2 id="salutation">Eni, my love,</h2>
-    <p>Do you know how many times a day I think, “I can’t wait to tell Eni”?</p>
-    <p>Sometimes it’s something funny. Sometimes it’s so small I’d forget it by tomorrow. I just want to tell you because I can already picture the face you’ll make.</p>
-    <p>A whole year with you, and my favorite part is still getting to share the most ordinary bits of my day with my favorite person.</p>
-    <p>I love you, Eni. Let’s spend another year telling each other every little thing.</p>
-    <p class="sign">Always yours ♡</p>
+    <h2 id="salutation"></h2>
+    <div id="paragraphs"></div>
+    <p class="sign"></p>
   </article>
 </dialog>
+<script src="content.js"></script>
 <script>
+document.title = COPY.title;
+document.querySelector('meta[name="description"]').content = COPY.description;
+document.querySelector('#first-line').textContent = COPY.heading.firstLine;
+document.querySelector('#second-line').textContent = COPY.heading.secondLine;
+document.querySelector('h1 em').textContent = COPY.heading.italic;
+document.querySelector('.greeting').textContent = COPY.greeting;
+document.querySelector('#open-label').textContent = COPY.buttons.open;
+document.querySelector('.close').setAttribute('aria-label', COPY.buttons.close);
+
+document.querySelector('#salutation').textContent = COPY.letter.salutation;
+const paragraphs = document.querySelector('#paragraphs');
+for (const text of COPY.letter.paragraphs) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = text;
+  paragraphs.append(paragraph);
+}
+document.querySelector('.sign').textContent = COPY.letter.signature;
+
 const letter=document.querySelector('#letter');
 document.querySelector('.open').onclick=()=>{letter.showModal();letter.scrollTop=0};
 document.querySelector('.close').onclick=()=>letter.close();
@@ -150,6 +166,13 @@ for(let i=0;i<108;i++){
 
 // A short, original music-box waltz. Sound only starts on request.
 const music=document.querySelector('.music');
+function setMusicLabel(playing) {
+  const label = playing ? COPY.buttons.stop : COPY.buttons.play;
+  music.setAttribute('aria-pressed', String(playing));
+  music.setAttribute('aria-label', label);
+  music.title = label;
+}
+setMusicLabel(false);
 const AudioEngine=window.AudioContext || window.webkitAudioContext;
 if(AudioEngine){music.hidden=false; music.style.display=''}
 let audio, master, timer, next, step=0;
@@ -183,8 +206,7 @@ music.onclick=async()=>{
   }else{
     clearInterval(timer);master.gain.setTargetAtTime(0,audio.currentTime,.06);
   }
-  music.setAttribute('aria-pressed',String(play));
-  music.title=play?'Stop music':'Play music';music.setAttribute('aria-label',music.title);
+  setMusicLabel(play);
 };
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden && music.getAttribute('aria-pressed')==='true')music.click();

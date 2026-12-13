@@ -15,7 +15,8 @@
 @font-face{font-family:Sans;src:url(assets/DMSans_400Regular.woff)}
 *{box-sizing:border-box}
 body{margin:0;background:#101c42;color:#fff5e3;font-family:Sans,sans-serif}
-main{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:360px;overflow:hidden;background:url(assets/wide.webp) center center/100% 100% no-repeat}
+main{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:360px;overflow:hidden}
+.landscape{position:absolute;inset:0;z-index:-2;pointer-events:none;background:url(assets/wide.webp) center/100% 100% no-repeat}
 button{cursor:pointer;touch-action:manipulation;color:inherit;background:transparent;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s,background-color .25s,box-shadow .25s}
 button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 button:active{transform:scale(.95)}
@@ -45,7 +46,64 @@ h1 em{color:#ffc5b8;letter-spacing:-.055em;padding-right:.07em}
 .sky .spark{clip-path:polygon(50% 0,59% 40%,95% 50%,59% 60%,50% 100%,41% 60%,5% 50%,41% 40%)}
 .sky .fly{background:#ffda82;box-shadow:0 0 5px 1px #ffb359,0 0 13px 5px #f9773244;animation-name:float}
 @keyframes glimmer{from{opacity:.14;transform:scale(.6)}to{opacity:1;transform:scale(1.05)}}
-@keyframes float{from{opacity:.08;transform:translate(-6px,12px)}to{opacity:.96;transform:translate(5px,-11px)}}
+/* Let the fireflies meander independently between the flowers. */
+.sky .fly:nth-child(odd){--drift:-1;animation-direction:alternate-reverse}
+@keyframes float{
+  0%{opacity:.08;transform:translate(0,11px)}
+  38%{opacity:.68;transform:translate(calc(var(--drift,1) * 7px),4px)}
+  72%{opacity:.9;transform:translate(calc(var(--drift,1) * 3px),-7px)}
+  100%{opacity:.18;transform:translate(calc(var(--drift,1) * 11px),-14px)}
+}
+
+/* The original painting, including its two stationary streaks, stays
+   intact when reduced motion is requested. */
+@media (prefers-reduced-motion:no-preference){
+  /* Blend a neighboring patch of sky over the painted streaks.
+     Keep this layer aligned to the artwork even when the viewport crops it. */
+  .landscape::before{
+    content:"";position:absolute;top:0;right:0;width:25%;height:25%;
+    background-image:inherit;background-size:400% 400%;background-position:68% 0;
+    --blend:radial-gradient(ellipse 41% 39% at 56% 60%,black 76%,transparent);
+    -webkit-mask-image:var(--blend);mask-image:var(--blend);
+  }
+  /* Three separate passes per cycle. Only the first 6% of each is visible. */
+  .meteor{
+    --cycle:22s;position:absolute;opacity:0;height:2px;
+    transform-origin:0 50%;transform:rotate(var(--tilt));
+    animation:shoot var(--cycle) linear var(--start) infinite;
+  }
+  .meteor::before,.meteor::after{content:"";position:absolute;left:0}
+  .meteor::before{
+    top:0;height:100%;width:48%;transform-origin:left center;
+    background:linear-gradient(90deg,#fff8da,#ffc28ebd 32%,#ffaf9538 72%,transparent);
+    clip-path:polygon(0 0,100% 50%,0 100%);
+    animation:trail var(--cycle) ease-out var(--start) infinite;
+  }
+  .meteor::after{
+    width:3.5px;height:3.5px;top:50%;transform:translate(-50%,-50%);
+    border-radius:50%;background:#fffbe1;
+    box-shadow:0 0 4px 1px #ffda99,0 0 11px 2px #ffac6777;
+  }
+  .meteor.east{--start:1s;--tilt:-29deg;left:94%;top:6.4%;width:min(21vw,36vh)}
+  .meteor.west{--start:7.6s;--tilt:-23deg;left:25%;top:1%;width:min(20vw,31vh)}
+  .meteor.high{--start:15.8s;--tilt:-33deg;left:78%;top:0;width:min(17vw,25vh)}
+  @keyframes shoot{
+    0%{opacity:0;transform:rotate(var(--tilt)) translateX(0)}
+    1%{opacity:1}
+    3.5%{opacity:.95}
+    6%,100%{opacity:0;transform:rotate(var(--tilt)) translateX(-100%)}
+  }
+  @keyframes trail{
+    0%,6%,100%{transform:scaleX(0)}
+    2.3%,3.5%{transform:scaleX(1)}
+  }
+  @media(max-aspect-ratio:1/1){
+    .landscape::before{--blend:radial-gradient(ellipse 46% 24% at 53% 33%,black 78%,transparent)}
+    .meteor.east{left:88%;top:8%;width:min(37vw,18vh);--tilt:-26deg}
+    .meteor.west{left:29%;top:1%;width:min(28vw,16vh)}
+    .meteor.high{left:73%;width:min(32vw,18vh)}
+  }
+}
 dialog{border:0;border-radius:12px;width:min(91vw,490px);padding:0;background:#fff5e6;color:#302846;max-height:89vh;max-height:89svh;box-shadow:0 20px 80px #070f2a80;overscroll-behavior:contain}
 dialog[open]{animation:appear .48s cubic-bezier(.18,.8,.26,1)}
 @keyframes appear{from{opacity:0;transform:translateY(24px) rotate(-2deg)}to{opacity:1;transform:none}}
@@ -56,7 +114,8 @@ h2,.sign{font:400 clamp(30px,8vw,38px)/1.1 Pen,cursive;color:#9f434a;margin:0}
 article p{font:400 clamp(17px,2.25vh,20px)/1.55 Georgia,serif;margin:1em 0}
 .sign{font-size:33px}
 @media(max-aspect-ratio: 1/1){
- main{background-image:url(assets/tall.webp);min-height:520px}
+ main{min-height:520px}
+ .landscape{background-image:url(assets/tall.webp)}
  .cover{top:35.4%}
  .music{right:5vw;top:max(2.8vh,env(safe-area-inset-top))}
  .flourish{width:min(36vw,19vh)}
@@ -66,15 +125,15 @@ article p{font:400 clamp(17px,2.25vh,20px)/1.55 Georgia,serif;margin:1em 0}
  .open{margin-top:4.1vh;min-height:52px}
 }
 @media(min-aspect-ratio:1.001/1) and (max-aspect-ratio:1.38/1){
- main{background-size:133vh 100%}
+ .landscape{left:50%;width:max(100%,133vh);transform:translateX(-50%)}
  h1{font-size:10.2vw}
 }
 @media(min-aspect-ratio:.63/1) and (max-aspect-ratio:1/1){
- main{background-size:100% 127%;background-position:center 80%}
+ .landscape{top:-21.6%;height:127%}
  .cover{top:32%}
 }
 @media(min-aspect-ratio:2/1){
- main{background-size:100% 115%;background-position:center 64%}
+ .landscape{top:-9.6%;height:115%}
 }
 @media(max-height:540px) and (orientation:landscape){
  .music{height:40px;width:40px}
@@ -88,7 +147,12 @@ article p{font:400 clamp(17px,2.25vh,20px)/1.55 Georgia,serif;margin:1em 0}
 </head>
 <body>
 <main>
-  <div class="sky" aria-hidden="true"></div>
+  <div class="landscape" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <span class="meteor east"></span>
+    <span class="meteor west"></span>
+    <span class="meteor high"></span>
+  </div>
   <button class="music" aria-pressed="false" hidden style="display:none">
     <svg class="notes" viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M8.5 17.5V6L20 3.5V15M8.5 9.5L20 7"/>

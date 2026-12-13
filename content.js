@@ -2,10 +2,10 @@ const COPY = {
   letter: {
     salutation: "Eni, my love,",
     paragraphs: [
-      "Cdo dite mendoj qe fundjava po afron, pasi vetem athere une mund te te shoh ty.",
-      "Eshte nje nga gjerat e vetme per te cilat une look forward to.",
-      "You made my whole year and more by just being you.",
-      "I love you, Eni. Shpresoj te kemi sa me shum koh bashk ne vitet ne vazhdim.",
+      "The only thing i look forward to everyday is our time together on the weekends.",
+      "Every moment of every date of ours makes me entire week and is worth the wait.",
+      "My one and only wish every new years is and will be to have less distance between us.",
+      "I love you, Eni. Shpresoj te kemi sa me shum time together in our future.",
     ],
     signature: "Always yours ♡",
   },

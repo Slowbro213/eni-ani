@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c42">
+<meta name="robots" content="noindex,nofollow">
+<title>For Eni · One Year of Us ♡</title>
+<meta name="description" content="A little letter for Eni.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffbcbb' d='M12 22S1 14 1 7a6 6 0 0111-3A6 6 0 0123 7Q23 14 12 22'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Display;src:url(assets/CormorantGaramond_400Regular.woff)}
+@font-face{font-family:Display;src:url(assets/CormorantGaramond_400Regular_Italic.woff);font-style:italic}
+@font-face{font-family:Pen;src:url(assets/Caveat_400Regular.woff)}
+@font-face{font-family:Sans;src:url(assets/DMSans_400Regular.woff)}
+*{box-sizing:border-box}
+body{margin:0;background:#101c42;color:#fff5e3;font-family:Sans,sans-serif}
+main{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:360px;overflow:hidden;background:url(assets/wide.webp) center center/100% 100% no-repeat}
+button{cursor:pointer;touch-action:manipulation;color:inherit;background:transparent;border:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s,background-color .25s,box-shadow .25s}
+button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+button:active{transform:scale(.95)}
+svg{display:block;overflow:visible}
+.music{position:absolute;z-index:2;right:max(3vw,env(safe-area-inset-right));top:max(3.6vh,env(safe-area-inset-top));height:45px;width:45px;border:1px solid #ffedda6b;border-radius:50%;background:#fff7e60d}
+.music[aria-pressed=true]{background:#ffcfbf;color:#19244a}
+.music[aria-pressed=true] .notes,.music[aria-pressed=false] .bars{display:none}
+.bars path{transform-origin:center;animation:pulse .85s ease-in-out infinite alternate}
+.bars path:nth-child(2){animation-delay:-.65s}
+.bars path:nth-child(3){animation-delay:-.32s}
+@keyframes pulse{to{transform:scaleY(.33)}}
+.cover{position:absolute;top:30.8%;left:0;right:0;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.flourish{color:#ffc4b6;width:clamp(110px,17.5vh,196px);height:auto}
+h1{margin:1.7vh 0 .9vh;font:400 min(9.2vw,14.4vh)/1 Display,Georgia,serif;letter-spacing:-.042em;text-shadow:0 4px 30px #18254b66}
+h1 em{color:#ffc5b8;letter-spacing:-.055em;padding-right:.07em}
+.greeting{font:400 clamp(24px,min(3.1vw,4.7vh),54px)/1.25 Pen,cursive;margin:0;color:#ffdfcd}
+.open{margin-top:4.1vh;gap:12px;background:#ffcfbf;color:#252240;font:400 clamp(16px,1.95vh,22px)/1 Sans,sans-serif;padding:0 29px;min-height:clamp(52px,6.65vh,72px);border-radius:99px;box-shadow:0 0 32px #ffad9b38,0 7px 23px #120b3d44,inset 0 1px 0 #fff3e589}
+.open svg{width:1.36em;height:auto}
+.open:focus-visible{outline-color:#fff5e3}
+@media(hover:hover){
+ .open:hover{transform:translateY(-3px);background:#ffe0cf;box-shadow:0 0 38px #ffc0a95c,0 8px 24px #10163844}
+ .music:hover{transform:scale(1.08);border-color:currentColor}
+ .close:hover{background:#9c47471a}
+}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.sky i{position:absolute;width:var(--size);height:var(--size);background:#fff1d8;box-shadow:0 0 6px #ffd48e;opacity:.72;border-radius:50%;animation:glimmer var(--speed) ease-in-out var(--delay) alternate infinite}
+.sky .spark{clip-path:polygon(50% 0,59% 40%,95% 50%,59% 60%,50% 100%,41% 60%,5% 50%,41% 40%)}
+.sky .fly{background:#ffda82;box-shadow:0 0 5px 1px #ffb359,0 0 13px 5px #f9773244;animation-name:float}
+@keyframes glimmer{from{opacity:.14;transform:scale(.6)}to{opacity:1;transform:scale(1.05)}}
+@keyframes float{from{opacity:.08;transform:translate(-6px,12px)}to{opacity:.96;transform:translate(5px,-11px)}}
+dialog{border:0;border-radius:12px;width:min(91vw,490px);padding:0;background:#fff5e6;color:#302846;max-height:89vh;max-height:89svh;box-shadow:0 20px 80px #070f2a80;overscroll-behavior:contain}
+dialog[open]{animation:appear .48s cubic-bezier(.18,.8,.26,1)}
+@keyframes appear{from{opacity:0;transform:translateY(24px) rotate(-2deg)}to{opacity:1;transform:none}}
+dialog::backdrop{background:#080f2fb8;backdrop-filter:blur(5px)}
+article{padding:clamp(24px,5vw,44px);margin:9px;border:1px solid #c9988066;border-radius:6px}
+.close{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%}
+h2,.sign{font:400 clamp(30px,8vw,38px)/1.1 Pen,cursive;color:#9f434a;margin:0}
+article p{font:400 clamp(17px,2.25vh,20px)/1.55 Georgia,serif;margin:1em 0}
+.sign{font-size:33px}
+@media(max-aspect-ratio: 1/1){
+ main{background-image:url(assets/tall.webp);min-height:520px}
+ .cover{top:35.4%}
+ .music{right:5vw;top:max(2.8vh,env(safe-area-inset-top))}
+ .flourish{width:min(36vw,19vh)}
+ h1{font-size:min(16.8vw,11vh);line-height:.96;margin:2.3vh 0 2vh}
+ .second{display:block}
+ .greeting{font-size:min(7.65vw,4.65vh)}
+ .open{margin-top:4.1vh;min-height:52px}
+}
+@media(min-aspect-ratio:1.001/1) and (max-aspect-ratio:1.38/1){
+ main{background-size:133vh 100%}
+ h1{font-size:10.2vw}
+}
+@media(min-aspect-ratio:.63/1) and (max-aspect-ratio:1/1){
+ main{background-size:100% 127%;background-position:center 80%}
+ .cover{top:32%}
+}
+@media(min-aspect-ratio:2/1){
+ main{background-size:100% 115%;background-position:center 64%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .music{height:40px;width:40px}
+ .open{min-height:42px;font-size:15px;margin-top:3vh;padding:0 22px}
+ .flourish{width:86px}
+ h1{font-size:14.5vh;margin:1vh 0}
+ .greeting{font-size:6vh}
+}
+@media(prefers-reduced-motion:reduce){*,dialog[open],.sky i,.bars path{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sky" aria-hidden="true"></div>
+  <button class="music" aria-pressed="false" aria-label="Play music" title="Play music" hidden style="display:none">
+    <svg class="notes" viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8.5 17.5V6L20 3.5V15M8.5 9.5L20 7"/>
+      <ellipse cx="5.7" cy="18" rx="2.8" ry="2.25"/><ellipse cx="17.2" cy="15.5" rx="2.8" ry="2.25"/>
+    </svg>
+    <svg class="bars" width="21" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6v8"/><path d="M8 2v16"/><path d="M13 5v10"/><path d="M18 7v6"/></svg>
+  </button>
+  <div class="cover">
+    <svg class="flourish" viewBox="0 0 164 32" fill="currentColor" aria-hidden="true">
+      <path d="M82 28C76 22 62 14 68 6 72 1 79 4 82 10 86 2 94 1 96 7 99 15 88 21 82 28Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path id="line" d="M0 16Q18 15 39 15.5Q29 17 0 16M49 9Q49 15 55 16Q49 17 49 23Q48 17 43 16Q48 15 49 9M60 15a1 1 0 1 1 0 2 1 1 0 1 1 0-2"/>
+      <use href="#line" transform="translate(164 0) scale(-1 1)"/>
+    </svg>
+    <h1>One Year <span class="second">of <em>Us</em></span></h1>
+    <p class="greeting">Happy first anniversary, my love.</p>
+    <button class="open" aria-haspopup="dialog" aria-controls="letter">
+      <svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true">
+        <rect x="1.5" y="3" width="23" height="16.5" rx="3"/><path d="m2.4 4 10.6 8L23.6 4M2.5 18.5 10 11m13.5 7.5L16 11"/>
+        <path d="M13 15s-4.5-2.8-4.5-5.2A2.5 2.5 0 0 1 13 8.4a2.5 2.5 0 0 1 4.5 1.4C17.5 12.2 13 15 13 15" fill="currentColor" stroke="none"/>
+      </svg>
+      Open my letter
+    </button>
+  </div>
+</main>
+<dialog id="letter" aria-labelledby="salutation">
+  <article>
+    <button class="close" aria-label="Close letter" autofocus>
+      <svg viewBox="0 0 24 24" width="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="salutation">Eni, my love,</h2>
+    <p>Do you know how many times a day I think, “I can’t wait to tell Eni”?</p>
+    <p>Sometimes it’s something funny. Sometimes it’s so small I’d forget it by tomorrow. I just want to tell you because I can already picture the face you’ll make.</p>
+    <p>A whole year with you, and my favorite part is still getting to share the most ordinary bits of my day with my favorite person.</p>
+    <p>I love you, Eni. Let’s spend another year telling each other every little thing.</p>
+    <p class="sign">Always yours ♡</p>
+  </article>
+</dialog>
+<script>
+const letter=document.querySelector('#letter');
+document.querySelector('.open').onclick=()=>{letter.showModal();letter.scrollTop=0};
+document.querySelector('.close').onclick=()=>letter.close();
+letter.addEventListener('click',event=>{
+  const box=letter.getBoundingClientRect();
+  if(event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) letter.close();
+});
+
+const sky=document.querySelector('.sky');
+let seed=365;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<108;i++){
+  const x=random()*100, firefly=i>=86, y=firefly ? 77+random()*23 : random()*55;
+  if(x>20 && x<80 && y>9 && !firefly || firefly && x>37 && x<63)continue;
+  const star=document.createElement('i');
+  star.className=firefly?'fly':i%7===0?'spark':'';
+  const size=firefly?2+random()*2:star.className?6+random()*10:1+random()*1.7;
+  star.style.cssText='left:'+x+'%;top:'+y+'%;--size:'+size+'px;--speed:'+(2+random()*3)+'s;--delay:-'+random()*6+'s';
+  sky.append(star);
+}
+
+// A short, original music-box waltz. Sound only starts on request.
+const music=document.querySelector('.music');
+const AudioEngine=window.AudioContext || window.webkitAudioContext;
+if(AudioEngine){music.hidden=false; music.style.display=''}
+let audio, master, timer, next, step=0;
+const chords=[[50,57,61],[47,54,57],[43,50,59],[45,52,61],[42,49,57],[43,50,59],[45,52,55],[50,57,61]];
+const melody=[[66,0,69,0,73,74],[73,0,69,0,66,0],[67,0,71,0,74,0],[76,0,73,69,0,0],[66,0,69,0,73,0],[71,0,67,0,62,0],[64,0,69,0,67,64],[62,0,0,0,0,0]];
+function note(pitch,time,volume){
+  const wave=audio.createOscillator(), gain=audio.createGain();
+  wave.frequency.value=440*2**((pitch-69)/12);
+  gain.gain.setValueAtTime(0,time);
+  gain.gain.linearRampToValueAtTime(volume,time+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,time+2.65);
+  wave.connect(gain).connect(master);wave.start(time);wave.stop(time+2.7);
+}
+function schedule(){
+  while(next<audio.currentTime+.45){
+    const bar=Math.floor(step/6), beat=step%6, pitch=melody[bar][beat];
+    note(chords[bar][[0,1,2,1,2,1][beat]],next,beat===0 ? .075 : .037);
+    if(pitch){note(pitch+12,next,.055);note(pitch+24,next,.009)}
+    step=(step+1)%48;next+=.38;
+  }
+}
+music.onclick=async()=>{
+  if(!audio){audio=new AudioEngine();master=audio.createGain();master.connect(audio.destination)}
+  const play=music.getAttribute('aria-pressed')==='false';
+  if(play){
+    music.disabled=true;
+    try { await audio.resume() } finally { music.disabled=false }
+    next=audio.currentTime+.04;step=0;
+    master.gain.setTargetAtTime(.85,audio.currentTime,.05);
+    schedule();timer=setInterval(schedule,160);
+  }else{
+    clearInterval(timer);master.gain.setTargetAtTime(0,audio.currentTime,.06);
+  }
+  music.setAttribute('aria-pressed',String(play));
+  music.title=play?'Stop music':'Play music';music.setAttribute('aria-label',music.title);
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && music.getAttribute('aria-pressed')==='true')music.click();
+});
+</script>
+</body>
+</html>
